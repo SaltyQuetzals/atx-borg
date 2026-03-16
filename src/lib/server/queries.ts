@@ -69,3 +69,24 @@ export async function getRankedCount(): Promise<number> {
 	`;
 	return parseInt(rows[0].count, 10);
 }
+
+export async function updateRestaurant(
+	id: number,
+	data: Omit<NewRestaurant, 'photo_url'>
+): Promise<void> {
+	await sql`
+		UPDATE restaurants
+		SET name = ${data.name}, address = ${data.address}, visited_on = ${data.visited_on},
+		    price = ${data.price}, notes = ${data.notes}
+		WHERE id = ${id}
+	`;
+}
+
+export async function deleteRestaurant(id: number): Promise<void> {
+	const { rows } = await sql`SELECT rank FROM restaurants WHERE id = ${id}`;
+	const rank = rows[0]?.rank as number | null;
+	await sql`DELETE FROM restaurants WHERE id = ${id}`;
+	if (rank !== null) {
+		await sql`UPDATE restaurants SET rank = rank - 1 WHERE rank > ${rank}`;
+	}
+}

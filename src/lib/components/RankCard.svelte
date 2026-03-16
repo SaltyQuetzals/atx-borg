@@ -41,6 +41,12 @@
 		{#if restaurant.notes}
 			<p class="notes">{restaurant.notes}</p>
 		{/if}
+		<div class="card-actions">
+			<a href="/{restaurant.id}/edit" class="action-link">Edit</a>
+			<form method="POST" action="/{restaurant.id}/delete" onsubmit={(e) => { if (!confirm(`Delete ${restaurant.name}?`)) e.preventDefault(); }}>
+				<button type="submit" class="action-delete">Delete</button>
+			</form>
+		</div>
 	</div>
 </div>
 
@@ -129,9 +135,40 @@
 	}
 
 	.notes {
-		margin: 0;
+		margin: 0 0 0.5rem;
 		font-size: 0.9rem;
 		color: var(--text);
 		font-style: italic;
+	}
+
+	.card-actions {
+		display: flex;
+		gap: 0.75rem;
+		align-items: center;
+		margin-top: 0.25rem;
+	}
+
+	.action-link {
+		font-size: 0.8rem;
+		color: var(--text-muted);
+		text-decoration: none;
+	}
+
+	.action-link:hover {
+		color: var(--accent);
+	}
+
+	.action-delete {
+		font-size: 0.8rem;
+		color: var(--text-muted);
+		background: none;
+		border: none;
+		cursor: pointer;
+		padding: 0;
+		font-family: inherit;
+	}
+
+	.action-delete:hover {
+		color: #e85020;
 	}
 </style>
